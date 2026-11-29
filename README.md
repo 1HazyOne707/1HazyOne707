@@ -2,9 +2,9 @@
 
 # Hey, I'm Jack 👋
 
-**Systems Architect · Research Engineer · Autonomous Systems Developer**
+**Systems Architect · Research Engineer · Open-Source Contributor**
 
-*Self-taught. Multi-repo open-source contributor. Python, graph tooling, ML infrastructure. Using AI to rapidly understand; diagnose and repair architecture*
+*Independent builder working across Python, knowledge graphs, AI/ML infrastructure, observability, and developer tooling.*
 
 [![Profile Views](https://komarev.com/ghpvc/?username=1HazyOne707&color=blueviolet&style=flat-square)](https://github.com/1HazyOne707)
 [![GitHub followers](https://img.shields.io/github/followers/1HazyOne707?style=flat-square&color=blueviolet)](https://github.com/1HazyOne707)
@@ -23,37 +23,57 @@
   <img src="./assets/fish_banner_sharks.svg" width="782" />
 </div>
 
-
 ---
 
-### 🧭 What I do
+### 🧭 What I work on
 
-I contribute production-grade fixes and features to established open-source projects. My work spans **graph databases, RL training infrastructure, and developer tooling**, with a track record of getting PRs merged by real maintainers on real codebases.
+I build and contribute to software across **graph databases, knowledge representation, ML/RL infrastructure, monitoring, and developer tooling**. My open-source work emphasizes implementation correctness, maintainable integrations, API behavior, performance, and operational reliability.
 
 ```yaml
 focus:
-  - Python (strict typing, mypy, ruff)
-  - Graph databases & knowledge graphs (Neo4j)
-  - ML/RL infrastructure
-  - Developer tooling & automation
-  - Git/GitHub workflow engineering
+  - Python, typing, testing, and code quality
+  - Graph databases and knowledge graphs (Neo4j)
+  - AI/ML and reinforcement-learning infrastructure
+  - Monitoring, observability, and MCP integrations
+  - Developer tooling and automation
 ```
 
 ---
 
-### 🔧 Featured contributions
+### 🔧 Selected merged contributions
 
-| Project | What I shipped |
+| Project | Merged work |
 |---|---|
-| [**neo4j-labs/neocarta**](https://github.com/neo4j-labs/neocarta) | Context-manager support across all connectors · Fixed unreliable embedding-write counters · Hard-coded BigQuery platform metadata |
-| [**neo4j/neo4j-graphrag-python**](https://github.com/neo4j/neo4j-graphrag-python) | Added structured output support to `AnthropicLLM` |
-| [**JumpMasters/quartermaster**](https://github.com/JumpMasters/quartermaster) | Fixed N+1 query pattern in order repository · Bounded request field lengths for API safety · Shaped public API error responses |
-| [**qorexdevs/quicksave**](https://github.com/qorexdevs/quicksave) | Added `diff --name-only` and `find --count` CLI features |
-| [**SikamikanikoBG/homelab-monitor**](https://github.com/SikamikanikoBG/homelab-monitor) | Built TLS certificate expiry tracking · Maintenance-window alert silencing |
-| [**verl-project/verl**](https://github.com/verl-project/verl) *(ByteDance)* | Atropos RL environment integration with GRPO training *(open, awaiting maintainer review)* |
-| [**HolmesGPT**](https://github.com/HolmesGPT/holmesgpt) *(CNCF SRE Agent)* | 3 open PRs awaiting review — tool-search integration, turn-handling fixes, HealthCheck execution ordering |
+| [**Homelab Monitor**](https://github.com/SikamikanikoBG/homelab-monitor) | [AI-probe backoff](https://github.com/SikamikanikoBG/homelab-monitor/pull/391) · [GPU/container fleet payloads](https://github.com/SikamikanikoBG/homelab-monitor/pull/348) · [fleet-aware model registry](https://github.com/SikamikanikoBG/homelab-monitor/pull/236) · [maintenance windows](https://github.com/SikamikanikoBG/homelab-monitor/pull/212) · [TLS expiry tracking](https://github.com/SikamikanikoBG/homelab-monitor/pull/198) |
+| [**NeoCarta**](https://github.com/neo4j-labs/neocarta) | [Connector context managers](https://github.com/neo4j-labs/neocarta/pull/214) · [accurate embedding-write counts](https://github.com/neo4j-labs/neocarta/pull/218) · [search/embedding documentation](https://github.com/neo4j-labs/neocarta/pull/220) · [BigQuery metadata correction](https://github.com/neo4j-labs/neocarta/pull/217) |
+| [**Neo4j GraphRAG for Python**](https://github.com/neo4j/neo4j-graphrag-python) | [Structured output support for `AnthropicLLM`](https://github.com/neo4j/neo4j-graphrag-python/pull/551) |
+| [**Quartermaster**](https://github.com/JumpMasters/quartermaster) | [Batched order inserts](https://github.com/JumpMasters/quartermaster/pull/29) · [bounded request fields](https://github.com/JumpMasters/quartermaster/pull/45) · [API error details](https://github.com/JumpMasters/quartermaster/pull/27) · [request validation limits](https://github.com/JumpMasters/quartermaster/pull/26) · [API/HTTP hardening](https://github.com/JumpMasters/quartermaster/pull/23) |
+| [**Quicksave**](https://github.com/qorexdevs/quicksave) | [`diff --name-only`](https://github.com/qorexdevs/quicksave/pull/64) · [`find --count`](https://github.com/qorexdevs/quicksave/pull/63) |
+| [**VERL / Atropos ecosystem**](https://github.com/verl-project/verl) | Contributions to RL environment integration and reward-registry tooling are in review; see the open work below. |
+| [**github-showcase**](https://github.com/1HazyOne707/github-showcase) | Built the project’s GitHub-backed intelligence cards, ontology graph, live metrics dashboard, and CI workflow. |
 
-*All contributions are independently verifiable via merged PR history — no inflated claims.*
+---
+
+### 🧪 Independent research: Tess
+
+I am independently developing **Tess**, a research-stage, local-first cognitive architecture. The work explores persistent structured knowledge, semantic relationships, dynamic attention, and evidence-aware processing. Tess is an ongoing research and engineering project; its capabilities are being evaluated against actual source and runtime behavior rather than assumed from the architecture design.
+
+---
+
+### 🔄 Open pull requests
+
+These are currently open for maintainer review; open status does not imply acceptance or merge.
+
+- **Homelab Monitor:** [#392 — MCP SDK 2.x migration](https://github.com/SikamikanikoBG/homelab-monitor/pull/392) · [#390 — persist alert firings in MCP history](https://github.com/SikamikanikoBG/homelab-monitor/pull/390) · [#387 — synchronize fleet scope state](https://github.com/SikamikanikoBG/homelab-monitor/pull/387)
+- **Neo4j GraphRAG:** [#552 — async retriever support via `AsyncDriver`](https://github.com/neo4j/neo4j-graphrag-python/pull/552)
+- **VERL:** [#5520 — Atropos environment integration](https://github.com/verl-project/verl/pull/5520) · **verl-recipe:** [#68 — Atropos reward registry](https://github.com/verl-project/verl-recipe/pull/68)
+- **Neo4j Agent Memory:** [#147 — map 404 responses to `NotFoundError`](https://github.com/neo4j-labs/agent-memory/pull/147) · [#148 — type `EntityTypeDef.poleType`](https://github.com/neo4j-labs/agent-memory/pull/148) · [#149 — accept completed tool-call status](https://github.com/neo4j-labs/agent-memory/pull/149)
+- **NeoCarta:** [#265 — apply `min_length` threshold](https://github.com/neo4j-labs/neocarta/pull/265) · [#221 — `LiteLLMDescriptionConnector`](https://github.com/neo4j-labs/neocarta/pull/221) · [#219 — suppress duplicate FastMCP startup messages](https://github.com/neo4j-labs/neocarta/pull/219)
+- **HolmesGPT:** [#2242 — Anthropic Tool Search Tool](https://github.com/HolmesGPT/holmesgpt/pull/2242) · [#2240 — two-phase HealthCheck execution](https://github.com/HolmesGPT/holmesgpt/pull/2240)
+- **Neo4j LLM Graph Builder:** [#1581 — suppress intentional E402 lint warning](https://github.com/neo4j-labs/llm-graph-builder/pull/1581)
+- **rdflib-neo4j:** [#90 — bounded node cache](https://github.com/neo4j-labs/rdflib-neo4j/pull/90)
+
+[View all of my pull requests](https://github.com/pulls?q=is%3Apr+author%3A1HazyOne707)
 
 ---
 
@@ -61,9 +81,9 @@ focus:
 
 <div align="center">
 
-![Jackie's GitHub stats](https://github-readme-stats.vercel.app/api?username=1HazyOne707&show_icons=true&theme=radical&hide_border=true&count_private=true)
+![Jack's GitHub stats](https://github-readme-stats.vercel.app/api?username=1HazyOne707&show_icons=true&theme=radical&hide_border=true&count_private=true)
 
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=1HazyOne707&layout=compact&theme=radical&hide_border=true)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=1HazyOne707&layout=compact&theme=radical&hide_border=true)
 
 </div>
 
@@ -82,9 +102,9 @@ focus:
 
 ### 🤝 Open to
 
-- **Sponsorship** — supporting ongoing open-source contribution work
-- **Contract/freelance work** — Python, graph databases, ML infrastructure, dev tooling
-- **Interesting problems** — always happy to talk shop
+- **Sponsorship** — supporting independent open-source development
+- **Contract work** — Python, graph databases, ML infrastructure, and developer tooling
+- **Collaboration** — technically challenging open-source and research problems
 
 📍 California · 💬 Reach out via GitHub
 
