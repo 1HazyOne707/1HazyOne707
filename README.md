@@ -2,7 +2,7 @@
 
 # Hey, I'm Jack 👋
 
-**Systems Architect · Research Engineer · Open-Source Contributor**
+**Software Engineer · Independent Researcher · Open-Source Contributor**
 
 *Independent builder working across Python, knowledge graphs, AI/ML infrastructure, observability, and developer tooling.*
 
@@ -38,6 +38,13 @@ focus:
   - Developer tooling and automation
 ```
 
+
+### ⭐ Featured independent project
+
+[**github-showcase**](https://github.com/1HazyOne707/github-showcase) is my own portfolio and engineering project: GitHub-backed project intelligence cards, an interactive ontology graph, a live metrics dashboard, and automated CI workflows.
+
+[Explore the live showcase](https://1hazyone707.github.io/github-showcase/) · [View the source](https://github.com/1HazyOne707/github-showcase)
+
 ---
 
 ### 🔧 Selected merged contributions
@@ -50,13 +57,12 @@ focus:
 | [**Quartermaster**](https://github.com/JumpMasters/quartermaster) | [Batched order inserts](https://github.com/JumpMasters/quartermaster/pull/29) · [bounded request fields](https://github.com/JumpMasters/quartermaster/pull/45) · [API error details](https://github.com/JumpMasters/quartermaster/pull/27) · [request validation limits](https://github.com/JumpMasters/quartermaster/pull/26) · [API/HTTP hardening](https://github.com/JumpMasters/quartermaster/pull/23) |
 | [**Quicksave**](https://github.com/qorexdevs/quicksave) | [`diff --name-only`](https://github.com/qorexdevs/quicksave/pull/64) · [`find --count`](https://github.com/qorexdevs/quicksave/pull/63) |
 | [**VERL / Atropos ecosystem**](https://github.com/verl-project/verl) | Contributions to RL environment integration and reward-registry tooling are in review; see the open work below. |
-| [**github-showcase**](https://github.com/1HazyOne707/github-showcase) | Built the project’s GitHub-backed intelligence cards, ontology graph, live metrics dashboard, and CI workflow. |
 
 ---
 
 ### 🧪 Independent research: Tess
 
-I am independently developing **Tess**, a research-stage, local-first cognitive architecture. The work explores persistent structured knowledge, semantic relationships, dynamic attention, and evidence-aware processing. Tess is an ongoing research and engineering project; its capabilities are being evaluated against actual source and runtime behavior rather than assumed from the architecture design.
+I am independently developing **Tess**, a research-stage, local-first cognitive architecture. The research focuses on persistent structured knowledge, semantic relationships, dynamic attention, and evidence-aware processing across sessions. I distinguish architectural goals from capabilities demonstrated in source and runtime; Tess remains an active research and engineering project, not a claim that every target capability is complete.
 
 ---
 
@@ -102,9 +108,10 @@ These are currently open for maintainer review; open status does not imply accep
 
 ### 🤝 Open to
 
-- **Sponsorship** — supporting independent open-source development
+- **Full-time engineering roles** — Python/backend engineering, AI infrastructure/platform engineering, and knowledge graphs/GraphRAG
 - **Contract work** — Python, graph databases, ML infrastructure, and developer tooling
 - **Collaboration** — technically challenging open-source and research problems
+- **Sponsorship** — supporting independent open-source development
 
 📍 California · 💬 Reach out via GitHub
 
