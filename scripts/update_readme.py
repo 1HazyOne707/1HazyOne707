@@ -34,10 +34,7 @@ def compute_span_days(merged_dates: list[datetime]) -> int:
 
 
 def build_bio_line(total: int, repo_count: int, span_days: int) -> str:
-    return (
-        f"{total} external merged PRs across {repo_count} repositories "
-        f"in {span_days} days. Self-taught, building entirely from Android/Termux."
-    )
+    return f"{total} external merged PRs across {repo_count} repositories in {span_days} days."
 
 
 def build_breakdown_line(type_counts: Counter) -> str:
@@ -50,52 +47,55 @@ def build_breakdown_line(type_counts: Counter) -> str:
     return "  ".join(parts)
 
 
+START_MARKER = "<!-- PR-STATS:START -->"
+END_MARKER = "<!-- PR-STATS:END -->"
+
+
 def update_readme_content(content: str, bio_line: str, breakdown_line: str) -> str:
-    """Replace the bio line under '# Jack Hawkins', and the breakdown line under it.
+    """Replace only the generated content between the README's PR stats markers.
 
-    Layout maintained:
-        # Jack Hawkins
-
-        <bio line>
-        <breakdown line>
-
-        <rest of file unchanged>
+    The markers are deliberately independent of the profile heading and tagline,
+    so changes to the surrounding README layout cannot redirect the update.
     """
-    lines = content.splitlines(keepends=True)
-    for i, line in enumerate(lines):
-        if line.strip() == "# Jack Hawkins":
-            # Find the next non-blank line (bio) and the one after it (breakdown,
-            # if present) — replace both, inserting the breakdown line if it
-            # doesn't exist yet.
-            j = i + 1
-            while j < len(lines) and not lines[j].strip():
-                j += 1
-            if j >= len(lines):
-                break
-            lines[j] = bio_line + "\n"
-            # Is the next line already a breakdown line (starts with an emoji
-            # we own) or something else (blank line / new section)?
-            k = j + 1
-            if k < len(lines) and lines[k].strip() and not lines[k].strip().startswith("#"):
-                lines[k] = breakdown_line + "\n"
-            else:
-                lines.insert(k, breakdown_line + "\n")
+    start_count = content.count(START_MARKER)
+    end_count = content.count(END_MARKER)
+    if start_count != 1 or end_count != 1:
+        raise ValueError(
+            "README must contain exactly one PR-STATS:START and one PR-STATS:END marker"
+        )
+
+    start_index = content.index(START_MARKER)
+    end_index = content.index(END_MARKER)
+    if start_index >= end_index:
+        raise ValueError("README PR-STATS markers are out of order")
+
+    prefix = content[:start_index + len(START_MARKER)]
+    suffix = content[end_index:]
+    return f"{prefix}\n{bio_line}\n\n{breakdown_line}\n{suffix}"
+
+
+def fetch_merged_prs(token: str, user: str = "1HazyOne707", per_page: int = 100, max_pages: int = 10) -> list[dict]:
+    """Fetch merged PRs authored by `user` in repos they do not own."""
+    query = f"author:{user} type:pr is:merged -user:{user}"
+    items: list[dict] = []
+    for page in range(1, max_pages + 1):
+        url = (
+            "https://api.github.com/search/issues"
+            f"?q={urllib.parse.quote(query)}&per_page={per_page}&page={page}"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={
+                "Authorization": f"token {token}",
+                "Accept": "application/vnd.github+json",
+            },
+        )
+        with urllib.request.urlopen(req) as r:
+            batch = json.load(r)["items"]
+        items.extend(batch)
+        if len(batch) < per_page:
             break
-    return "".join(lines)
-
-
-def fetch_merged_prs(token: str) -> list[dict]:
-    query = "author:1HazyOne707 type:pr is:merged -repo:1HazyOne707/Codex-2"
-    url = f"https://api.github.com/search/issues?q={urllib.parse.quote(query)}&per_page=50"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "Authorization": f"token {token}",
-            "Accept": "application/vnd.github+json",
-        },
-    )
-    with urllib.request.urlopen(req) as r:
-        return json.load(r)["items"]
+    return items
 
 
 def main() -> None:

@@ -4,12 +4,18 @@
 
 **Systems Architect · Research Engineer · Autonomous Systems Developer**
 
-*Self-taught. Multi-repo open-source contributor. Python, graph tooling, ML infrastructure. Using AI to rapidly understand; diagnose and repair architecture*
+*Self-taught. Multi-repo open-source contributor. Python, graph tooling, ML infrastructure. Using AI to rapidly understand, diagnose and repair architecture*
 
 [![Profile Views](https://komarev.com/ghpvc/?username=1HazyOne707&color=blueviolet&style=flat-square)](https://github.com/1HazyOne707)
 [![GitHub followers](https://img.shields.io/github/followers/1HazyOne707?style=flat-square&color=blueviolet)](https://github.com/1HazyOne707)
 
 </div>
+
+<!-- PR-STATS:START -->
+20 external merged PRs across 5 repositories in 169 days.
+
+🐛 10 fix  ✨ 7 feat  📝 1 docs  🧪 1 test
+<!-- PR-STATS:END -->
 
 <div align="center">
   <img src="./assets/fish_banner.svg" width="782" />
@@ -49,11 +55,11 @@ focus:
 | [**neo4j/neo4j-graphrag-python**](https://github.com/neo4j/neo4j-graphrag-python) | Added structured output support to `AnthropicLLM` |
 | [**JumpMasters/quartermaster**](https://github.com/JumpMasters/quartermaster) | Fixed N+1 query pattern in order repository · Bounded request field lengths for API safety · Shaped public API error responses |
 | [**qorexdevs/quicksave**](https://github.com/qorexdevs/quicksave) | Added `diff --name-only` and `find --count` CLI features |
-| [**SikamikanikoBG/homelab-monitor**](https://github.com/SikamikanikoBG/homelab-monitor) | Built TLS certificate expiry tracking · Maintenance-window alert silencing |
+| [**SikamikanikoBG/homelab-monitor**](https://github.com/SikamikanikoBG/homelab-monitor) | Built TLS certificate expiry tracking · Maintenance-window alert silencing · Fleet-aware AI model registry |
 | [**verl-project/verl**](https://github.com/verl-project/verl) *(ByteDance)* | Atropos RL environment integration with GRPO training *(open, awaiting maintainer review)* |
 | [**HolmesGPT**](https://github.com/HolmesGPT/holmesgpt) *(CNCF SRE Agent)* | 3 open PRs awaiting review — tool-search integration, turn-handling fixes, HealthCheck execution ordering |
 
-*All contributions are independently verifiable via merged PR history — no inflated claims.*
+*Merged PRs are verifiable in each repo's history; open PRs are marked as open.*
 
 ---
 
