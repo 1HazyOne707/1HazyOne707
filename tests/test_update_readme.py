@@ -64,10 +64,67 @@ def test_build_breakdown_line_skips_other_and_zero_counts():
     assert "🐛 2 fix" in line
 
 
-def test_update_readme_content_replaces_bio_and_inserts_breakdown():
-    original = "# Jack Hawkins\n\n13 external merged PRs across 4 repositories in 11 days. Old bio.\n\n## Stack\n"
-    result = update_readme_content(original, "12 external merged PRs across 4 repositories in 9 days.", "🐛 6 fix  ✨ 3 feat")
-    assert "12 external merged PRs" in result
-    assert "🐛 6 fix" in result
-    assert "## Stack" in result
-    assert "13 external merged" not in result
+def test_update_readme_content_updates_markers_without_touching_profile_copy():
+    original = (
+        "<div align=\"center\">\n\n"
+        "# Hey, I'm Jack 👋\n\n"
+        "**Systems Architect · Research Engineer · Autonomous Systems Developer**\n\n"
+        "*Self-taught. Multi-repo open-source contributor.*\n\n"
+        "</div>\n\n"
+        "<!-- PR-STATS:START -->\n<!-- PR-STATS:END -->\n\n"
+        "<div>fish banner</div>\n"
+    )
+    result = update_readme_content(
+        original,
+        "16 external merged PRs across 5 repositories in 40 days.",
+        "🐛 5 fix",
+    )
+    assert "# Hey, I'm Jack 👋" in result
+    assert "**Systems Architect · Research Engineer · Autonomous Systems Developer**" in result
+    assert "*Self-taught. Multi-repo open-source contributor.*" in result
+    assert "16 external merged PRs across 5 repositories in 40 days." in result
+    assert "🐛 5 fix" in result
+    assert "<div>fish banner</div>" in result
+    assert result.count("<!-- PR-STATS:START -->") == 1
+    assert result.count("<!-- PR-STATS:END -->") == 1
+
+
+def test_update_readme_content_is_idempotent():
+    original = "# Hey, I'm Jack 👋\n\n<!-- PR-STATS:START -->\nold\n<!-- PR-STATS:END -->\n"
+    once = update_readme_content(original, "bio", "breakdown")
+    twice = update_readme_content(once, "bio", "breakdown")
+    assert twice == once
+
+
+def test_update_readme_content_rejects_missing_markers():
+    import pytest
+
+    with pytest.raises(ValueError, match="exactly one"):
+        update_readme_content("# Hey, I'm Jack 👋\n", "bio", "breakdown")
+
+
+def test_update_readme_content_rejects_incomplete_or_duplicate_markers():
+    import pytest
+
+    with pytest.raises(ValueError, match="exactly one"):
+        update_readme_content("<!-- PR-STATS:START -->\n", "bio", "breakdown")
+    with pytest.raises(ValueError, match="exactly one"):
+        update_readme_content(
+            "<!-- PR-STATS:START --><!-- PR-STATS:START --><!-- PR-STATS:END -->",
+            "bio",
+            "breakdown",
+        )
+
+
+def test_update_readme_content_rejects_reversed_markers():
+    import pytest
+
+    with pytest.raises(ValueError, match="out of order"):
+        update_readme_content("<!-- PR-STATS:END --><!-- PR-STATS:START -->", "bio", "breakdown")
+
+
+def test_build_bio_line_contains_only_verified_count_fields():
+    line = build_bio_line(12, 4, 9)
+    assert line == "12 external merged PRs across 4 repositories in 9 days."
+    assert "Android" not in line
+    assert "Termux" not in line

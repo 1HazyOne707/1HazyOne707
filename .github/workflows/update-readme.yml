@@ -16,13 +16,16 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Run README update script
+      - name: Install test dependencies
+        run: python -m pip install pytest
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      - name: Update README
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/update_readme.py
-
-      - name: Run tests
-        run: pip install pytest --break-system-packages -q 2>/dev/null || pip install pytest -q; python3 -m pytest tests/ -v
 
       - name: Commit if changed
         run: |

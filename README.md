@@ -11,6 +11,12 @@
 
 </div>
 
+<!-- PR-STATS:START -->
+20 external merged PRs across 5 repositories in 169 days.
+
+🐛 10 fix  ✨ 7 feat  📝 1 docs  🧪 1 test
+<!-- PR-STATS:END -->
+
 <div align="center">
   <img src="./assets/fish_banner.svg" width="782" />
 </div>
